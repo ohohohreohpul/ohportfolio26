@@ -1,0 +1,70 @@
+.craft-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  color: var(--bone-60);
+  border-bottom: 1px solid var(--bone-20);
+  padding-bottom: 1rem;
+}
+
+.craft-title {
+  max-width: 12ch;
+  margin: clamp(4rem, 9vw, 9rem) 0;
+  font-size: clamp(3.2rem, 1rem + 9vw, 11rem);
+}
+
+.craft-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--bone-20);
+}
+
+.craft-chapter {
+  display: grid;
+  grid-template-columns: 4rem minmax(12rem, 0.8fr) minmax(18rem, 1.2fr) minmax(13rem, 0.7fr);
+  align-items: start;
+  gap: 2rem;
+  padding: 2rem 0.5rem;
+  border-bottom: 1px solid var(--bone-20);
+}
+
+.craft-index,
+.craft-tools {
+  color: var(--bone-40);
+}
+
+.craft-label {
+  font-size: clamp(1.6rem, 1rem + 2vw, 3rem);
+  line-height: 0.95;
+}
+
+.craft-copy {
+  max-width: 48ch;
+  color: var(--bone-60);
+}
+
+.craft-tools {
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .craft-header p:last-child {
+    display: none;
+  }
+
+  .craft-chapter {
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+  }
+
+  .craft-copy,
+  .craft-tools {
+    grid-column: 2;
+  }
+
+  .craft-tools {
+    text-align: left;
+  }
+}

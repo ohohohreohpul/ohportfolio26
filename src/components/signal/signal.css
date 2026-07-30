@@ -1,0 +1,125 @@
+.signal {
+  overflow: hidden;
+}
+
+.signal-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--bone-60);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bone-20);
+}
+
+.signal-visual {
+  position: relative;
+  min-height: min(76vw, 820px);
+  margin-top: 1.5rem;
+  overflow: hidden;
+  background: var(--bone-06);
+  display: flex;
+  align-items: flex-end;
+}
+
+.signal-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.12);
+}
+
+.signal-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 6, 6, 0.06), rgba(6, 6, 6, 0.86));
+}
+
+.signal-title {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.25rem, 3.5vw, 4rem);
+  font-size: clamp(2.8rem, 1rem + 8.5vw, 9.5rem);
+}
+
+.signal-title span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--bone);
+}
+
+.signal-stamp {
+  position: absolute;
+  z-index: 2;
+  top: 1.2rem;
+  right: 1.2rem;
+  border: 1px solid var(--bone-60);
+  padding: 0.65em 0.85em;
+  background: rgba(6, 6, 6, 0.4);
+}
+
+.signal-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--bone-20);
+  border-bottom: 1px solid var(--bone-20);
+}
+
+.signal-step {
+  min-height: 18rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--bone-20);
+}
+
+.signal-step:last-child {
+  border-right: 0;
+}
+
+.signal-step-index {
+  color: var(--bone-40);
+}
+
+.signal-step h3 {
+  margin-top: auto;
+  font-size: clamp(2rem, 1rem + 3vw, 4.8rem);
+}
+
+.signal-step p {
+  max-width: 32ch;
+  margin-top: 1rem;
+  color: var(--bone-60);
+}
+
+@media (max-width: 760px) {
+  .signal-header p:last-child {
+    display: none;
+  }
+
+  .signal-visual {
+    min-height: 74svh;
+  }
+
+  .signal-stamp {
+    left: 1rem;
+    right: auto;
+  }
+
+  .signal-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .signal-step {
+    min-height: 13rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--bone-20);
+  }
+
+  .signal-step:last-child {
+    border-bottom: 0;
+  }
+}

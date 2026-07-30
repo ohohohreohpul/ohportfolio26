@@ -1,0 +1,24 @@
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--bone-20);
+  border-bottom: 1px solid var(--bone-20);
+  padding: 0.6rem 0;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  will-change: transform;
+}
+
+.marquee-item {
+  font-size: clamp(1.4rem, 1rem + 2.4vw, 3rem);
+  padding-right: 2.5rem;
+  color: var(--bone);
+  -webkit-text-stroke: 0;
+}
+
+.marquee-item:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--bone-60);
+}

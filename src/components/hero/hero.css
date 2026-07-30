@@ -1,0 +1,101 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--hud-inset) * 4) var(--gutter) calc(var(--hud-inset) * 4);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.hero-kicker {
+  position: relative;
+  color: var(--bone-60);
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.hero-title {
+  position: relative;
+  font-size: var(--text-hero);
+  pointer-events: none;
+}
+
+.hero-title-row {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title-line {
+  display: inline-block;
+}
+
+.hero-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+  margin-top: 1.6rem;
+  pointer-events: none;
+}
+
+.hero-sub {
+  max-width: 31ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2.35rem);
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+
+.hero-intro-note {
+  color: var(--bone-40);
+  text-align: right;
+}
+
+.hero-scrollcue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--hud-inset) + 14px);
+  transform: translateX(-50%);
+  color: var(--bone-40);
+  animation: scrollcue-drift 2.4s var(--ease-cine) infinite;
+  pointer-events: none;
+}
+
+@keyframes scrollcue-drift {
+  0%, 100% { transform: translate(-50%, 0); opacity: 0.5; }
+  50% { transform: translate(-50%, 6px); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .hero-intro {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .hero-intro-note {
+    text-align: left;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-kicker span:first-child {
+    display: none;
+  }
+
+  .hero-scrollcue {
+    display: none;
+  }
+}

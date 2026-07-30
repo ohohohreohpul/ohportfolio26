@@ -1,0 +1,96 @@
+.fin {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4rem;
+  padding-bottom: calc(var(--hud-inset) * 3.5);
+}
+
+.fin-booking {
+  color: var(--bone-60);
+  text-align: center;
+}
+
+.fin-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.fin-cta-button {
+  display: inline-block;
+  padding: 0 0.35em;
+}
+
+.fin-cta-text {
+  display: inline-block;
+  font-size: var(--text-fin);
+  transition: color var(--duration-fast) linear;
+}
+
+.fin-cta-button:hover .fin-cta-text {
+  -webkit-text-stroke: 2px var(--bone);
+  color: transparent;
+}
+
+.fin-cta-sub {
+  color: var(--bone-40);
+}
+
+.fin-credits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem 3rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.fin-credit {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px dashed var(--bone-20);
+  padding-bottom: 0.5rem;
+}
+
+.fin-credit dt {
+  color: var(--bone-40);
+}
+
+.fin-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  border-top: 1px solid var(--bone-20);
+  padding-top: 1.5rem;
+}
+
+.fin-mark {
+  width: 34px;
+  filter: invert(1) brightness(0.93);
+}
+
+.fin-socials {
+  display: flex;
+  gap: 1.8rem;
+}
+
+.fin-social {
+  color: var(--bone-60);
+  transition: color var(--duration-fast) linear;
+}
+
+.fin-social:hover {
+  color: var(--bone);
+}
+
+@media (max-width: 720px) {
+  .fin-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

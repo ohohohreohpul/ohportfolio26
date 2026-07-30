@@ -1,0 +1,36 @@
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.letterbox {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 9vh;
+  background: #000;
+  z-index: var(--z-letterbox);
+  pointer-events: none;
+  transition: transform 900ms var(--ease-cine);
+}
+
+.letterbox--top {
+  top: 0;
+  transform: translateY(-101%);
+}
+
+.letterbox--bottom {
+  bottom: 0;
+  transform: translateY(101%);
+}
+
+body[data-cinema='1'] .letterbox--top {
+  transform: translateY(0);
+}
+
+body[data-cinema='1'] .letterbox--bottom {
+  transform: translateY(0);
+}
