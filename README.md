@@ -42,3 +42,4 @@ npm run build    # production build → dist/
 - HUD timecode runs at 24fps and writes straight to the DOM — no re-renders
 - `prefers-reduced-motion` collapses the smoother, grain flicker, and
   field animation to static frames
+# oreoh2026port
