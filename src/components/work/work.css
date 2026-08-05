@@ -1,21 +1,11 @@
 .work {
   position: relative;
-}
-
-.work-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 1rem;
-  color: var(--bone-60);
-  border-bottom: 1px solid var(--bone-20);
-  padding-bottom: 1rem;
-  margin-bottom: 0.5rem;
+  padding-top: clamp(4rem, 10vw, 10rem);
 }
 
 .work-list {
   list-style: none;
+  border-top: 1px solid var(--bone-20);
 }
 
 .work-row-wrap {

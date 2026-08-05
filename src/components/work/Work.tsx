@@ -38,11 +38,6 @@ export function Work() {
       aria-label="Selected work"
       onPointerMove={onPointerMove}
     >
-      <header className="work-header">
-        <p className="mono-label">SCN 04 — SELECTED STORIES</p>
-        <p className="mono-label work-header-meta">OPEN A TITLE TO SEE HOW THE IDEA BECAME AN IMAGE</p>
-      </header>
-
       <ul className="work-list">
         {REELS.map((reel) => (
           <WorkRow
