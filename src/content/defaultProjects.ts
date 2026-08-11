@@ -194,7 +194,6 @@ export const DEFAULT_PROJECTS: Project[] = [
       { id: 'pj-hero', src: `${B}work/web/profjohns/hero.jpg`, alt: 'Ask a research question, or type a topic' },
       { id: 'pj-scroll', src: `${B}work/web/profjohns/hero.jpg`, loop: `${B}work/web/profjohns/scroll.mp4`, alt: 'Discover, panning down' },
       { id: 'pj-mid', src: `${B}work/web/profjohns/mid.jpg`, alt: 'Recent research, filtered by field' },
-      { id: 'pj-mobile', src: `${B}work/web/profjohns/mobile.jpg`, alt: 'On a phone' },
       { id: 'pj-low', src: `${B}work/web/profjohns/low.jpg`, alt: 'Sources, saved' },
     ],
     asides: [
