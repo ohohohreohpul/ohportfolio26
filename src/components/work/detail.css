@@ -1,0 +1,275 @@
+.detail {
+  --bar-height: 3.1rem;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--ink);
+  color: var(--bone);
+  animation: detail-in 420ms var(--ease-cine) both;
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+.detail-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar-height);
+  padding: 0 var(--gutter);
+  background: var(--ink);
+  border-bottom: 1px solid var(--bone-20);
+}
+
+.detail-index {
+  color: var(--bone-40);
+}
+
+.detail-close {
+  cursor: pointer;
+  color: var(--bone);
+  text-transform: uppercase;
+  transition: opacity var(--duration-fast) linear;
+}
+
+.detail-close:hover {
+  opacity: 0.6;
+}
+
+.detail-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--bar-height) + clamp(2rem, 5vh, 3.5rem)) var(--gutter)
+    clamp(3rem, 8vh, 6rem);
+}
+
+/* ---- head ---- */
+.detail-head {
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.detail-title {
+  max-width: 26ch;
+  font-size: clamp(2rem, 0.8rem + 4.4vw, 5rem);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.4rem;
+  margin: clamp(1.2rem, 3vh, 2rem) 0 0;
+}
+
+.detail-facts dt {
+  color: var(--bone-40);
+  text-transform: uppercase;
+}
+
+.detail-facts dd {
+  margin: 0.2rem 0 0;
+}
+
+.detail-tagline {
+  margin-top: clamp(1.2rem, 3vh, 2rem);
+  font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.5rem);
+  line-height: 1.35;
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+
+.detail-note {
+  margin-top: 0.8rem;
+  color: var(--bone-40);
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+.detail-link {
+  display: inline-block;
+  margin-top: clamp(1rem, 2.5vh, 1.6rem);
+  padding: 0.7em 1.2em;
+  border: 1px solid var(--bone-20);
+  border-radius: var(--radius-pill);
+  color: var(--bone);
+  text-transform: uppercase;
+  transition: border-color 320ms var(--ease-cine), box-shadow 420ms var(--ease-cine),
+    transform 420ms var(--ease-spring);
+}
+
+.detail-link:hover {
+  border-color: var(--bone-40);
+  box-shadow: var(--glow-lit);
+  transform: scale(1.04);
+}
+
+/* ---- hero film ---- */
+.detail-film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: clamp(1.5rem, 4vh, 3rem);
+  background: #0b0b0b;
+}
+
+/* ---- the story: a twelve-column field the images refuse to fill evenly ---- */
+.story {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 3.5rem) clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.story-cell {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  background: #0b0b0b;
+  overflow: hidden;
+}
+
+.story-cell img,
+.story-cell video {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 700ms var(--ease-cine), opacity 300ms linear;
+}
+
+.story-cell:hover img,
+.story-cell:hover video {
+  transform: scale(1.02);
+  opacity: 0.86;
+}
+
+/* ---- the thinking, set into the same field ---- */
+.story-aside {
+  grid-column: span 4;
+  align-self: center;
+  padding: clamp(0.5rem, 2vh, 1.5rem) 0;
+}
+
+.story-aside-head {
+  margin: 0 0 0.9rem;
+  color: var(--accent, var(--bone));
+  text-transform: uppercase;
+}
+
+.story-aside-body {
+  margin: 0;
+  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.3rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.2rem, 4vh, 2.5rem);
+  }
+
+  .story-cell {
+    width: 100% !important;
+  }
+}
+
+/* ---- next ---- */
+.detail-next {
+  display: block;
+  width: 100%;
+  margin-top: clamp(3rem, 8vh, 6rem);
+  padding: clamp(2rem, 5vh, 4rem) 0;
+  text-align: left;
+  color: var(--bone);
+  cursor: pointer;
+  border-top: 1px solid var(--bone-20);
+}
+
+.detail-next .mono-label {
+  display: block;
+  color: var(--bone-40);
+  text-transform: uppercase;
+}
+
+.detail-next-title {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: clamp(1.5rem, 0.7rem + 2.4vw, 3rem);
+  line-height: 1;
+  transition: transform 520ms var(--ease-cine);
+}
+
+.detail-next:hover .detail-next-title {
+  transform: translateX(0.5rem);
+}
+
+/* ---- lightbox ---- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vh, 4rem);
+  background: rgba(6, 6, 6, 0.94);
+  cursor: zoom-out;
+  animation: detail-in 240ms var(--ease-cine) both;
+}
+
+.lightbox img,
+.lightbox video {
+  max-width: 100%;
+  max-height: 84vh;
+  object-fit: contain;
+}
+
+.lightbox-bar {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 3vh, 2rem);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.6rem 1rem;
+  max-width: min(90vw, 46rem);
+  color: var(--bone);
+  border: 1px solid var(--bone-20);
+  background: var(--ink);
+  cursor: default;
+}
+
+.lightbox-bar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--bone-40);
+}
+
+.lightbox-bar button {
+  cursor: pointer;
+  color: var(--bone);
+  padding: 0 0.3rem;
+  transition: opacity var(--duration-fast) linear;
+}
+
+.lightbox-bar button:hover {
+  opacity: 0.6;
+}
+
+@media (hover: none) {
+  .detail-cell-label {
+    opacity: 1;
+    transform: none;
+  }
+}

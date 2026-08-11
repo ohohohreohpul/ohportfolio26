@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from '../../lib/gsapSetup';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { SHOWREEL, SHOWREEL_POSTER } from '../../content/creations';
+import { scrollToSection } from '../../lib/smoother';
 import './cut.css';
 
-const FILM_SRC = `${import.meta.env.BASE_URL}generated/magnific/union-home-video.mp4`;
-const POSTER_SRC = `${import.meta.env.BASE_URL}generated/magnific/union-home-video-poster.jpg`;
-const MASK_START = 48;
+const MASK_START = 30; // vmax — small enough that the オ reads as a mark
 const MASK_END = 460;
-const UNMASK_AT = 0.82;
+const UNMASK_AT = 0.86;
 
-/** A quiet film-first hero: autoplay inside the オ, then open to full frame on scroll. */
+/** The title card: a poster that opens out of the オ as you begin scrolling. */
 export function TheCut() {
   const rootRef = useRef<HTMLElement | null>(null);
   const maskRef = useRef<HTMLDivElement | null>(null);
@@ -20,7 +20,6 @@ export function TheCut() {
     const video = videoRef.current;
     if (!video || reducedMotion) return;
     void video.play().catch(() => {
-      // Muted autoplay can still be delayed by the browser; the first gesture resumes it.
       const resume = (): void => {
         void video.play();
         window.removeEventListener('pointerdown', resume);
@@ -51,7 +50,7 @@ export function TheCut() {
           scrollTrigger: {
             trigger: root,
             start: 'top top',
-            end: '+=220%',
+            end: '+=200%',
             pin: true,
             scrub: 0.65,
             onUpdate: (self) => {
@@ -59,13 +58,9 @@ export function TheCut() {
             },
           },
         })
-        .to(proxy, {
-          size: MASK_END,
-          y: 28,
-          duration: 1,
-          ease: 'power2.inOut',
-          onUpdate: applyMask,
-        });
+        // the prompt lifts away as the aperture opens
+        .to('.cut-begin', { opacity: 0, y: 30, duration: 0.18, ease: 'power2.in' }, 0)
+        .to(proxy, { size: MASK_END, y: 30, duration: 1, ease: 'power2.inOut', onUpdate: applyMask }, 0);
     }, root);
 
     return () => ctx.revert();
@@ -76,29 +71,34 @@ export function TheCut() {
       ref={rootRef}
       id="overture"
       className="cut"
-      aria-label="Autoplaying featured film"
+      aria-label="Jiranan Oh — AI Creative Director"
     >
       <div className="cut-stage">
         <div ref={maskRef} className="cut-mask">
           <video
             ref={videoRef}
             className="cut-video"
-            src={FILM_SRC}
-            poster={POSTER_SRC}
+            src={SHOWREEL}
+            poster={SHOWREEL_POSTER}
             autoPlay={!reducedMotion}
             muted
             loop
             playsInline
             preload="auto"
-            aria-label="Sunlit family film generated for Union Investment"
+            aria-label="Showreel of 21 creative films"
           />
         </div>
-        <p className="cut-identity cut-identity--left mono-label">
-          JIRANAN “OH” PANLANATIYARAK
-        </p>
-        <p className="cut-identity cut-identity--right mono-label">
-          CREATIVE TECHNOLOGIST · AI FILM DIRECTOR
-        </p>
+
+        <div className="cut-begin">
+          <button
+            type="button"
+            className="begin-btn"
+            onClick={() => scrollToSection('#work')}
+          >
+            <span className="begin-btn-label mono-label">Begin</span>
+            <span className="begin-btn-rule" aria-hidden />
+          </button>
+        </div>
       </div>
     </section>
   );

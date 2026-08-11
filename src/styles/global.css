@@ -23,12 +23,6 @@ body {
   overflow-x: hidden;
 }
 
-body.has-fine-pointer,
-body.has-fine-pointer a,
-body.has-fine-pointer button {
-  cursor: none;
-}
-
 ::selection {
   background: var(--bone);
   color: var(--ink);
@@ -66,6 +60,15 @@ canvas {
   text-transform: uppercase;
   line-height: 0.86;
   letter-spacing: 0.01em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 .scene {

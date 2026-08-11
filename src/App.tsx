@@ -3,11 +3,9 @@ import { ScrollSmoother, ScrollTrigger } from './lib/gsapSetup';
 import { setSmoother } from './lib/smoother';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { Grain } from './components/fx/Grain';
+import { Nav } from './components/nav/Nav';
 import { TheCut } from './components/cut/TheCut';
-import { PathStory } from './components/path-story/PathStory';
-import { Showreel } from './components/showreel/Showreel';
-import { MotionCabinet } from './components/motion-cabinet/MotionCabinet';
-import { Work } from './components/work/Work';
+import { WorkIndex } from './components/work/WorkIndex';
 import { Fin } from './components/fin/Fin';
 
 export default function App() {
@@ -42,14 +40,24 @@ export default function App() {
     <>
       <Grain />
       <div className="vignette" aria-hidden />
+      <Nav />
 
       <div id="smooth-wrapper">
         <main id="smooth-content">
           <TheCut />
-          <PathStory />
-          <Showreel />
-          <MotionCabinet />
-          <Work />
+          <WorkIndex
+            id="pitch"
+            title="Pitch Work"
+            kind="pitch"
+            blurb="Creative Concepts that were pitched to real clients."
+            emptyLine="Being rebuilt. Back shortly."
+          />
+          <WorkIndex
+            id="web"
+            title="Web Work"
+            kind="web"
+            emptyLine="Being rebuilt. Back shortly."
+          />
           <Fin />
         </main>
       </div>

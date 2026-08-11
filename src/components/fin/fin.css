@@ -1,10 +1,20 @@
 .fin {
-  min-height: 100svh;
+  position: relative;
+  min-height: 68svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: clamp(3rem, 9vh, 7rem) var(--gutter) clamp(1.25rem, 3vh, 2rem);
+  background: var(--ink);
+  border-top: 1px solid var(--bone-10);
+  text-align: center;
+}
+
+.fin-body {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
+  gap: clamp(1rem, 2.5vh, 2rem);
 }
 
 .fin-cta-button {
@@ -14,7 +24,8 @@
 
 .fin-cta-text {
   display: inline-block;
-  font-size: var(--text-fin);
+  font-size: clamp(2.6rem, 1rem + 8vw, 9rem);
+  line-height: 0.9;
   transition: color 180ms ease;
 }
 
@@ -25,11 +36,20 @@
   }
 }
 
-.fin-email {
+.fin-foot {
+  /* clears the floating studio trigger in the bottom-right corner */
+  padding: clamp(1.5rem, 4vh, 3rem) 0 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
   color: var(--bone-40);
-  transition: color 150ms ease;
 }
 
-.fin-email:hover {
-  color: var(--bone);
+@media (max-width: 640px) {
+  .fin-foot {
+    justify-content: center;
+    text-align: center;
+  }
 }

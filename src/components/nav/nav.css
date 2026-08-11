@@ -1,0 +1,153 @@
+.nav {
+  --spread: 0px;
+  --name-scale: 1;
+  --role-scale: 1;
+  --chrome: 1;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: clamp(0.9rem, 2.2vh, 1.4rem) var(--gutter);
+  pointer-events: none;
+}
+
+/* ---- shared glass plate ---- */
+.nav-bar,
+.nav-links {
+  position: relative;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  border-color: color-mix(in oklab, var(--bone-20) calc(var(--chrome) * 100%), transparent);
+  background: color-mix(in oklab, var(--ink) calc(var(--chrome) * 78%), transparent);
+  backdrop-filter: blur(calc(var(--chrome) * 14px));
+  box-shadow: 0 1rem 3rem -1.25rem rgba(0, 0, 0, calc(var(--chrome) * 0.9));
+  transition: border-color 320ms var(--ease-cine), box-shadow 420ms var(--ease-cine),
+    transform 520ms var(--ease-spring);
+}
+
+/* a light that follows the pointer across the plate */
+.nav-bar::before,
+.nav-links::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    14rem circle at var(--mx, 50%) var(--my, 50%),
+    rgba(237, 237, 234, 0.14),
+    transparent 70%
+  );
+  transition: opacity 420ms var(--ease-cine);
+}
+
+.nav.is-condensed .nav-bar:hover,
+.nav.is-condensed .nav-links:hover {
+  transform: scale(1.035);
+  border-color: var(--bone-40);
+  box-shadow: var(--glow-lit);
+}
+
+.nav.is-condensed .nav-bar:hover::before,
+.nav.is-condensed .nav-links:hover::before {
+  opacity: 1;
+}
+
+/* ---- the credits ---- */
+.nav-bar {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1.15rem;
+}
+
+.nav-name {
+  transform: translateX(calc(var(--spread) * -1)) scale(var(--name-scale));
+  transform-origin: left center;
+  font-size: 0.95rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--bone);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity var(--duration-fast) linear, text-shadow 420ms var(--ease-cine);
+}
+
+.nav-name:hover {
+  text-shadow: 0 0 1.5rem rgba(237, 237, 234, 0.55);
+}
+
+.nav-dot {
+  color: var(--bone-40);
+  opacity: var(--chrome);
+}
+
+.nav-role {
+  transform: translateX(var(--spread)) scale(var(--role-scale));
+  transform-origin: right center;
+  white-space: nowrap;
+  color: var(--bone-40);
+}
+
+/* ---- sections ---- */
+.nav-links {
+  grid-column: 3;
+  justify-self: end;
+  list-style: none;
+  display: flex;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.3rem 0.4rem;
+  opacity: var(--chrome);
+  pointer-events: none;
+}
+
+.nav.is-condensed .nav-links {
+  pointer-events: auto;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.55em 0.95em;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  color: var(--bone-40);
+  text-transform: uppercase;
+  transition: color 260ms var(--ease-cine), background 320ms var(--ease-cine),
+    transform 420ms var(--ease-spring);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--ink);
+  background: var(--bone);
+  transform: scale(1.06);
+}
+
+.nav-link:active {
+  transform: scale(0.97);
+}
+
+/* GSAP owns the values while scrubbing; only ease them when it does not */
+.nav:not(.is-scrubbed) .nav-bar,
+.nav:not(.is-scrubbed) .nav-name,
+.nav:not(.is-scrubbed) .nav-role,
+.nav:not(.is-scrubbed) .nav-links {
+  transition: transform 620ms var(--ease-cine), opacity 420ms var(--ease-cine),
+    background 420ms linear, border-color 420ms linear;
+}
+
+@media (max-width: 720px) {
+  .nav-links,
+  .nav-role,
+  .nav-dot {
+    display: none;
+  }
+}
