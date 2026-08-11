@@ -63,22 +63,6 @@
   text-wrap: balance;
 }
 
-.detail-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 2.4rem;
-  margin: clamp(1.2rem, 3vh, 2rem) 0 0;
-}
-
-.detail-facts dt {
-  color: var(--bone-40);
-  text-transform: uppercase;
-}
-
-.detail-facts dd {
-  margin: 0.2rem 0 0;
-}
-
 .detail-tagline {
   margin-top: clamp(1.2rem, 3vh, 2rem);
   font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.5rem);

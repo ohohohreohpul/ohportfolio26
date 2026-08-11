@@ -37,10 +37,6 @@ export interface Project {
   /** small label above the title, e.g. "01" */
   index: string;
   title: string;
-  client: string;
-  year: string;
-  /** what Oh actually did on it */
-  role?: string;
   /** live site, for web work */
   link?: string;
   /** the line revealed on hover — the creative concept in one breath */
@@ -57,16 +53,3 @@ export interface Project {
 export const projectKind = (project: Project): ProjectKind =>
   project.kind === 'pitch' || project.kind === 'web' ? project.kind : 'client';
 
-export const createId = (): string =>
-  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-
-export const emptyProject = (index: number): Project => ({
-  id: createId(),
-  index: String(index).padStart(2, '0'),
-  title: 'NEW PROJECT',
-  client: 'CLIENT',
-  year: new Date().getFullYear().toString(),
-  tagline: 'The one-line idea goes here.',
-  note: '',
-  images: [],
-});

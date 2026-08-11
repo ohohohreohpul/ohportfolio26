@@ -64,22 +64,6 @@ export function ProjectDetail({ project, onClose, onNext, nextTitle }: ProjectDe
       <div className="detail-scroll">
         <div className="detail-head">
           <h2 className="detail-title display">{project.title}</h2>
-          <dl className="detail-facts mono-label">
-            <div>
-              <dt>Client</dt>
-              <dd>{project.client}</dd>
-            </div>
-            {project.role && (
-              <div>
-                <dt>Role</dt>
-                <dd>{project.role}</dd>
-              </div>
-            )}
-            <div>
-              <dt>Year</dt>
-              <dd>{project.year}</dd>
-            </div>
-          </dl>
           {project.tagline && <p className="detail-tagline">{project.tagline}</p>}
           {project.link && (
             <a

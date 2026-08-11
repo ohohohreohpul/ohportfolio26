@@ -13,9 +13,6 @@ export const DEFAULT_PROJECTS: Project[] = [
     kind: 'pitch',
     index: '01',
     title: "Bist du bereit?",
-    client: "Union Investment · JuniorDepot · Volksbanken Raiffeisenbanken",
-    year: '2026',
-    role: "Concept · Art Direction · AI Production",
     tagline:
       "Parents see that face a hundred times a day. Sometimes the adult inside it flashes up, and is gone before you can hold it.",
     note: "Route 01 of six.",
@@ -45,9 +42,6 @@ export const DEFAULT_PROJECTS: Project[] = [
     kind: 'pitch',
     index: '02',
     title: "Größer als es aussieht",
-    client: "Union Investment · JuniorDepot · Volksbanken Raiffeisenbanken",
-    year: '2026',
-    role: "Concept · Art Direction · AI Production",
     tagline:
       "A child's whole world fits in one room. What looks small to an adult is where everything starts.",
     note: "Route 02 of six.",
@@ -74,9 +68,6 @@ export const DEFAULT_PROJECTS: Project[] = [
     kind: 'pitch',
     index: '03',
     title: "Wann das letzte Mal?",
-    client: "Union Investment · JuniorDepot · Volksbanken Raiffeisenbanken",
-    year: '2026',
-    role: "Concept · Art Direction · AI Production",
     tagline:
       "A child eating a sandwich. Nothing staged, nothing sold. Momente vergehen. Ersparnisse nicht.",
     note: "Route 03 of six.",
@@ -99,9 +90,6 @@ export const DEFAULT_PROJECTS: Project[] = [
     kind: 'pitch',
     index: '04',
     title: "Schenk ihnen einen Vorsprung",
-    client: "Union Investment · JuniorDepot · Volksbanken Raiffeisenbanken",
-    year: '2026',
-    role: "Concept · Art Direction · AI Production",
     tagline:
       "A child on the blocks among Olympians. Same kit, same posture, same serious race — except they wink. Not because they are brave. Because they are not behind. They started earlier.",
     note: "Route 04 of six.",
@@ -133,9 +121,6 @@ export const DEFAULT_PROJECTS: Project[] = [
     kind: 'pitch',
     index: '06',
     title: "my kid accidentally found out",
-    client: "Union Investment · JuniorDepot",
-    year: '2026',
-    role: "Concept · Art Direction · AI Production",
     tagline:
       "A boy finds out his parents have been paying into something for him since the day he was born. No reveal, no music sting. He just crosses the road like he owns it.",
     note: "Route 06 of six.",
@@ -159,9 +144,6 @@ export const DEFAULT_PROJECTS: Project[] = [
     kind: 'web',
     index: '01',
     title: "Zenno",
-    client: "Zenno",
-    year: '2026',
-    role: "Design · Build",
     link: 'https://zenno-website.vercel.app/',
     tagline:
       "An AI receptionist that answers every message and books the appointment — on the business's own WhatsApp, Telegram, LINE or website.",
@@ -183,9 +165,6 @@ export const DEFAULT_PROJECTS: Project[] = [
     kind: 'web',
     index: '02',
     title: "Love Pet Care",
-    client: "Love Pet Care · Los Angeles & New York",
-    year: '2026',
-    role: "Design · Build",
     link: 'https://lpc-2026.vercel.app/',
     tagline:
       "Your pet's second favorite human. Twenty-four years of pet care in LA and New York, rebuilt as a site that sounds like the people who answer the phone.",
@@ -207,9 +186,6 @@ export const DEFAULT_PROJECTS: Project[] = [
     kind: 'web',
     index: '03',
     title: "ProfJohns",
-    client: "ProfJohns",
-    year: '2026',
-    role: "Design · Build",
     link: 'https://profjohns.vercel.app/',
     tagline:
       "Research anything — find sources, synthesize, and write. A research workspace, not a chat window.",
@@ -230,9 +206,6 @@ export const DEFAULT_PROJECTS: Project[] = [
     id: 'designer-outlet-berlin',
     index: '01',
     title: "DESIGNER OUTLET BERLIN",
-    client: "Designer Outlet Berlin",
-    year: '2026',
-    role: "Creative Engine · Social",
     tagline: "One engine, cut for every placement.",
     note: "",
     images: [
