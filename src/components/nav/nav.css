@@ -84,6 +84,12 @@
   text-shadow: 0 0 1.5rem rgba(237, 237, 234, 0.55);
 }
 
+/* over the hero the credits sit on bare film, so they carry their own contrast */
+.nav:not(.is-condensed) .nav-name,
+.nav:not(.is-condensed) .nav-role {
+  text-shadow: 0 1px 16px rgba(6, 6, 6, 0.9);
+}
+
 .nav-dot {
   color: var(--bone-40);
   opacity: var(--chrome);

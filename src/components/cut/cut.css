@@ -14,37 +14,75 @@
   padding: clamp(2rem, 6vh, 4.5rem) var(--gutter);
 }
 
-/* ---- the aperture ---- */
-.cut-mask {
+/* ---- the film, full bleed and in its own colour ---- */
+.cut-video {
   position: absolute;
   inset: 0;
   z-index: 1;
-  mask-image: url('/oh-mask.svg');
-  -webkit-mask-image: url('/oh-mask.svg');
-  mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
-  mask-position: 50% 50%;
-  -webkit-mask-position: 50% 50%;
-  mask-size: 30vmax;
-  -webkit-mask-size: 30vmax;
-  will-change: mask-size, mask-position;
-}
-
-.cut-mask.is-unmasked {
-  mask-image: none;
-  -webkit-mask-image: none;
-}
-
-.cut-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/*
+ * The grade covers the whole frame and then has the オ punched out of it, so the
+ * glyph is a window onto the untouched film. backdrop-filter does the grading,
+ * which means one video element rather than two copies fighting to stay in sync.
+ */
+.cut-grade {
+  --window: 34vmax;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  /* grey first, then crush it down so the colour window is the bright thing,
+     lift the blacks with a touch of invert, and pull it out of focus */
+  backdrop-filter: grayscale(1) contrast(1.35) brightness(0.42) invert(0.12) blur(5px)
+    url('#cut-warp');
+  /* Safari ignores url() in backdrop-filter, so it gets the grade and blur only */
+  -webkit-backdrop-filter: grayscale(1) contrast(1.35) brightness(0.42) invert(0.12) blur(6px);
+
+  mask-image: linear-gradient(#000, #000), url('/oh-mask.svg');
+  mask-size: 100% 100%, var(--window);
+  mask-position: 50% 50%, 50% 50%;
+  mask-repeat: no-repeat, no-repeat;
+  mask-composite: exclude;
+  -webkit-mask-image: linear-gradient(#000, #000), url('/oh-mask.svg');
+  -webkit-mask-size: 100% 100%, var(--window);
+  -webkit-mask-position: 50% 50%, 50% 50%;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: xor;
+  will-change: mask-size;
+}
+
+/* grain, clipped by the parent's mask so it only ever sits outside the glyph */
+.cut-grade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.32;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
+.cut-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* once the window has cleared the frame there is nothing left to grade */
+.cut-grade.is-clear {
+  opacity: 0;
 }
 
 /* ---- begin ---- */
 .cut-begin {
   position: relative;
   z-index: 3;
+  grid-row: 2;
   align-self: end;
 }
 
@@ -55,13 +93,16 @@
   gap: 0.85rem;
   padding: 0.5rem 1rem;
   cursor: pointer;
-  color: var(--bone-60);
-  transition: color var(--duration-fast) linear;
+  color: var(--bone);
+  /* the frame behind it is whatever the film is doing, so carry its own contrast */
+  text-shadow: 0 1px 14px rgba(6, 6, 6, 0.85);
+  transition: opacity var(--duration-fast) linear;
+  opacity: 0.75;
 }
 
 .begin-btn:hover,
 .begin-btn:focus-visible {
-  color: var(--bone);
+  opacity: 1;
 }
 
 .begin-btn-rule {
@@ -82,9 +123,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cut-mask {
-    mask-size: 46vmax;
-    -webkit-mask-size: 46vmax;
+  .cut-grade {
+    --window: 46vmax;
   }
 
   .begin-btn:hover .begin-btn-rule {
