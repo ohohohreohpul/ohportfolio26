@@ -1,0 +1,10 @@
+/*
+ * Tailwind, utilities only — deliberately WITHOUT preflight.
+ *
+ * `@import "tailwindcss"` would pull in Preflight, whose reset (margins,
+ * heading sizes, list styles, border defaults) would flatten this site's own
+ * typography and token system. Importing theme + utilities gives registry
+ * components their classes and leaves every existing style untouched.
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);

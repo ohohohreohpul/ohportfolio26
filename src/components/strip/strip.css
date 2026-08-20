@@ -1,0 +1,11 @@
+.strip {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  background: var(--ink);
+  /* Pulled up so it sits behind the scene above while that scene is still
+     pinned, and far enough that it has *pinned itself* before the handover
+     starts. At -100svh it locked at the very scroll the scene above released,
+     so the card was still travelling during the crossfade. */
+  margin-top: -170svh;
+}

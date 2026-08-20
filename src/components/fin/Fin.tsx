@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { gsap, SplitText } from '../../lib/gsapSetup';
 import './fin.css';
 
-const EMAIL = 'toni.tool@clueone.de';
+const LINKEDIN = 'https://www.linkedin.com/in/jiranan-oh-panlanatiyarak-7a48261a9/';
 
 export function Fin() {
   const rootRef = useRef<HTMLElement | null>(null);
@@ -26,7 +26,12 @@ export function Fin() {
   return (
     <footer ref={rootRef} id="contact" className="fin" aria-label="Get in touch">
       <div className="fin-body">
-        <a href={`mailto:${EMAIL}`} className="fin-cta-button">
+        <a
+          href={LINKEDIN}
+          className="fin-cta-button"
+          target="_blank"
+          rel="noreferrer"
+        >
           <span className="fin-cta-text display">Get in touch</span>
         </a>
       </div>

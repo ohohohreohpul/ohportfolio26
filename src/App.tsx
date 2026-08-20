@@ -4,7 +4,8 @@ import { setSmoother } from './lib/smoother';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { Grain } from './components/fx/Grain';
 import { Nav } from './components/nav/Nav';
-import { TheCut } from './components/cut/TheCut';
+import { Overture } from './components/overture/Overture';
+import { Strip } from './components/strip/Strip';
 import { WorkIndex } from './components/work/WorkIndex';
 import { Fin } from './components/fin/Fin';
 
@@ -44,7 +45,8 @@ export default function App() {
 
       <div id="smooth-wrapper">
         <main id="smooth-content">
-          <TheCut />
+          <Overture />
+          <Strip />
           <WorkIndex
             id="pitch"
             title="Pitch Work"

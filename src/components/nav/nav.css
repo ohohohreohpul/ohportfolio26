@@ -151,9 +151,33 @@
 }
 
 @media (max-width: 720px) {
-  .nav-links,
+  /* The role line is too long to sit beside the name here, but the links are
+     the only way to reach the rest of the site — hiding them left the phone
+     with no navigation at all. They move to their own row under the name. */
+  .nav {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.45rem;
+  }
+
+  .nav-bar,
+  .nav-links {
+    grid-column: 1;
+    justify-self: center;
+  }
+
   .nav-role,
   .nav-dot {
     display: none;
+  }
+
+  .nav-links {
+    gap: 0;
+    padding: 0.1rem 0.2rem;
+  }
+
+  .nav-link {
+    padding: 0.45em 0.55em;
+    font-size: 0.6rem;
   }
 }

@@ -71,12 +71,6 @@ canvas {
   white-space: nowrap;
 }
 
-.scene {
-  position: relative;
-  z-index: var(--z-scene);
-  padding: var(--space-scene) var(--gutter);
-}
-
 /* cinematic vignette over everything except HUD/cursor */
 .vignette {
   position: fixed;

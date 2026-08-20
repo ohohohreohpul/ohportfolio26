@@ -5,6 +5,7 @@ import { scrollToSection } from '../../lib/smoother';
 import './nav.css';
 
 const LINKS = [
+  { label: 'Gallery', target: '#gallery' },
   { label: 'Pitch', target: '#pitch' },
   { label: 'Web', target: '#web' },
   { label: 'Contact', target: '#contact' },
@@ -72,7 +73,8 @@ export function Nav() {
     const trigger = ScrollTrigger.create({
       trigger: '#overture',
       start: 'top top',
-      end: '+=200%',
+      // converge over the hero's pinned break
+      end: '+=110%',
       scrub: 0.5,
       onRefresh: measure,
       onUpdate: (self) =>
