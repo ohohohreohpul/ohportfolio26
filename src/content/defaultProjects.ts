@@ -3,40 +3,19 @@ import type { Project } from './types';
 const B = import.meta.env.BASE_URL;
 
 /**
- * Pitch Work: one self-initiated spec campaign, then the four JuniorDepot routes
- * pitched to Union Investment on 24 April 2026 and rebuilt from that deck.
- * Web Work follows. Nothing here was commissioned as shown.
+ * The five JuniorDepot routes pitched to Union Investment on 24 April 2026,
+ * rebuilt from the pitch deck, plus client work. Index numbers are the route
+ * numbers — 05 is missing because that route is not shown.
  */
 export const DEFAULT_PROJECTS: Project[] = [
   {
-    id: 'colour-doesnt-travel',
-    kind: 'pitch',
-    index: '01',
-    title: "Colour Doesn't Travel",
-    tagline:
-      "A colour isn't a thing you buy. It's what happens when light meets pigment, in one room, at one hour. So instead of selling colours, publish what yours will actually do — in your light.",
-    note: "Self-initiated. Farrow & Ball is not a client and did not commission this.",
-    images: [
-      { id: 'fb-52', src: `${B}work/fb/52n-overcast.jpg`, alt: 'Hague Blue · 52°N · overcast · 15:00 · #36515b' },
-      { id: 'fb-14', src: `${B}work/fb/14n-highsun.jpg`, alt: 'Hague Blue · 14°N · high sun · 15:00 · #3c3d38' },
-      { id: 'fb-64', src: `${B}work/fb/64n-lowsun.jpg`, alt: 'Hague Blue · 64°N · December low sun · 15:00 · #2f678f' },
-      { id: 'fb-52b', src: `${B}work/fb/52n-alt.jpg`, alt: 'Hague Blue · 52°N · second aspect' },
-    ],
-    asides: [
-      { id: 'fb-a0', at: 0, heading: 'Self-initiated', body: 'Not commissioned. Farrow & Ball had no involvement — this is a spec campaign made to prove that one person with AI production can originate and execute work at global scale.' },
-      { id: 'fb-a1', at: 1, heading: 'Insight', body: 'People choosing paint want the certainty of a swatch, but colour refuses to hold still — because a colour is not a property of paint, it is an event between pigment and light. Screens taught us a colour is a hex code. Paint is where that belief breaks.' },
-      { id: 'fb-a2', at: 2, heading: 'The same tin, three colours', body: 'Identical wall, identical paint, one sampled patch. At 52°N overcast it reads #36515b. Under high tropical sun the blue is gone entirely — #3c3d38, an olive grey. In December light at 64°N it comes back saturated, #2f678f.' },
-      { id: 'fb-a3', at: 3, heading: 'Why it could only be made this way', body: 'The argument depends on it being provably the same room, so nothing was re-generated. One base plate was rendered once, then relit per latitude — the pixels are the same pixels. Six colours across eight light conditions is impossible to photograph and trivial to relight.' },
-    ],
-  },
-  {
     id: 'ready',
     kind: 'pitch',
-    index: '02',
+    index: '01',
     title: "Bist du bereit?",
     tagline:
       "Parents see that face a hundred times a day. Sometimes the adult inside it flashes up, and is gone before you can hold it.",
-    note: "JuniorDepot route 01 of six.",
+    note: "Route 01 of six.",
     film: {
       src: `${B}work/r1/film.mp4`,
       poster: `${B}work/r1/film-poster.jpg`,
@@ -61,11 +40,11 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     id: 'bigger',
     kind: 'pitch',
-    index: '03',
+    index: '02',
     title: "Größer als es aussieht",
     tagline:
       "A child's whole world fits in one room. What looks small to an adult is where everything starts.",
-    note: "JuniorDepot route 02 of six.",
+    note: "Route 02 of six.",
     images: [
       { id: 'r2-hero', src: `${B}work/r2/hero.jpg`, alt: 'A bedroom that is also a stage' },
       { id: 'r2-room', src: `${B}work/r2/room.jpg`, alt: 'Today: the room' },
@@ -87,11 +66,11 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     id: 'last-time',
     kind: 'pitch',
-    index: '04',
+    index: '03',
     title: "Wann das letzte Mal?",
     tagline:
       "A child eating a sandwich. Nothing staged, nothing sold. Momente vergehen. Ersparnisse nicht.",
-    note: "JuniorDepot route 03 of six.",
+    note: "Route 03 of six.",
     images: [
       { id: 'r3-hero', src: `${B}work/r3/hero.jpg`, alt: 'An ordinary evening, shot like an editorial' },
       { id: 'r3-kitchen', src: `${B}work/r3/kitchen.jpg`, alt: 'The sandwich, and the empty plate after' },
@@ -109,11 +88,11 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     id: 'head-start',
     kind: 'pitch',
-    index: '05',
+    index: '04',
     title: "Schenk ihnen einen Vorsprung",
     tagline:
       "A child on the blocks among Olympians. Same kit, same posture, same serious race — except they wink. Not because they are brave. Because they are not behind. They started earlier.",
-    note: "JuniorDepot route 04 of six.",
+    note: "Route 04 of six.",
     film: {
       src: `${B}work/headstart/film.mp4`,
       poster: `${B}work/headstart/poster.jpg`,
@@ -144,7 +123,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     title: "my kid accidentally found out",
     tagline:
       "A boy finds out his parents have been paying into something for him since the day he was born. No reveal, no music sting. He just crosses the road like he owns it.",
-    note: "JuniorDepot route 06 of six.",
+    note: "Route 06 of six.",
     images: [
       { id: 'r6-hero', src: `${B}work/r6/hero.jpg`, alt: 'Shot on a phone, held at arm’s length' },
       { id: 'r6-ugc-a', src: `${B}work/r6/ugc-a.jpg`, loop: `${B}work/r6/ugc-a.mp4`, alt: 'The crossing' },
