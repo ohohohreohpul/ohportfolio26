@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ScrollTrigger } from '../../lib/gsapSetup';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { HeroCarousel } from '../ui/hero-carousel';
+import { HeroCarousel, NARROW } from '../ui/hero-carousel';
 import { CAROUSEL } from '../../content/carousel';
 import './strip.css';
 
@@ -29,7 +29,8 @@ export function Strip() {
     const pin = ScrollTrigger.create({
       trigger: root,
       start: 'top top',
-      end: '+=140%',
+      // shorter dwell on a phone, where every screen of scroll costs more
+      end: window.innerWidth < NARROW ? '+=70%' : '+=140%',
       pin: true,
     });
 

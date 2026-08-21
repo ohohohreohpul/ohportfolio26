@@ -2,12 +2,15 @@ import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger } from '../../lib/gsapSetup';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import BrokenByDesign from '../ui/broken-by-design';
-import { CARD_AR, CARD_H, CARD_MAX, CARD_MIN, STRIP_TOP } from '../ui/hero-carousel';
+import { NARROW, cardSlot } from '../ui/hero-carousel';
 import './overture.css';
 
 const B = import.meta.env.BASE_URL;
 const ASSETS = `${B}hero-glass`.replace(/\/$/, '');
+/* Every frame is a keyframe so a seek can land anywhere, which makes the file
+   heavy — 4.6MB. A phone on cellular gets the 900px cut at 1.2MB instead. */
 const WINK = `${B}work/r4/wink-scrub.mp4`;
+const WINK_SMALL = `${B}work/r4/wink-scrub-sm.mp4`;
 const WINK_POSTER = `${B}work/r4/wink-first.jpg`;
 
 /** How far past the frame edge a shard travels before it is gone. */
@@ -65,7 +68,10 @@ export function Overture() {
           scrollTrigger: {
             trigger: root,
             start: 'top top',
-            end: '+=430%',
+            /* A phone gets a much shorter run. 430% is four and a bit screens
+               of pinned scrolling, which reads as generous on a desktop and as
+               being stuck on a handset. */
+            end: box.width < NARROW ? '+=230%' : '+=430%',
             pin: '.scene-stage',
             scrub: 0.6,
           },
@@ -163,14 +169,7 @@ export function Overture() {
            pulled up beneath this stage, so when the frame fades on the last
            beat the card is already sitting in the space it vacates: one shape
            continuing, rather than a section change. */
-        const cardH = gsap.utils.clamp(CARD_MIN, CARD_MAX, box.height * CARD_H);
-        const cardW = cardH * CARD_AR;
-        const slot = {
-          top: STRIP_TOP * box.height,
-          left: (box.width - cardW) / 2,
-          width: cardW,
-          height: cardH,
-        };
+        const slot = cardSlot(box.width, box.height);
 
         /* The box shrinks — it is not clipped. Clipping showed a small crop of a
            full-frame image while the card shows a 3:4 `cover` crop of the same
@@ -296,7 +295,9 @@ export function Overture() {
         <video
           ref={videoRef}
           className="scene-clip"
-          src={WINK}
+          src={
+            typeof window !== 'undefined' && window.innerWidth < NARROW ? WINK_SMALL : WINK
+          }
           poster={WINK_POSTER}
           muted
           playsInline

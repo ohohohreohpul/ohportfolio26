@@ -57,17 +57,32 @@ export interface HeroCarouselProps {
   className?: string
 }
 
-/* Ratios lifted from the reference layout, all relative to the stage box.
-   The three that describe the focused card are exported: the scene above this
-   one folds its frame into exactly that slot, and a second copy of these
-   numbers would let the two drift apart. */
-export const CARD_H = 0.48 // active card height ÷ stage height
-export const CARD_AR = 0.75 // active card is 3:4
+/* Ratios lifted from the reference layout, all relative to the stage box. */
+const CARD_AR = 0.75 // active card is 3:4
 const GAP = 0.038 // gap ÷ card width
-export const STRIP_TOP = 0.42 // strip's shared top edge, down the stage
-/** Bounds the focused card height is clamped between. */
-export const CARD_MIN = 180
-export const CARD_MAX = 620
+const CARD_MIN = 150
+const CARD_MAX = 620
+
+/** Below this the strip is a phone, and the desktop ratios stop working. */
+export const NARROW = 760
+
+/**
+ * The focused card's rect, from the stage box. Exported because the scene above
+ * folds its frame into exactly this slot — a second copy of the arithmetic
+ * anywhere else would let the two drift apart.
+ *
+ * On a phone the desktop card is 78% of the screen width, which pushes its
+ * neighbours clean out of frame and leaves the strip reading as one lonely
+ * picture. Narrow viewports get a smaller card, and it sits lower.
+ */
+export function cardSlot(w: number, h: number) {
+  const narrow = w < NARROW
+  const height = Math.min(CARD_MAX, Math.max(CARD_MIN, h * (narrow ? 0.34 : 0.48)))
+  const width = height * CARD_AR
+  const top = h * (narrow ? 0.46 : 0.42)
+  return { top, left: (w - width) / 2, width, height }
+}
+
 const TITLE = 0.067 // headline cap size ÷ stage height
 const LABEL = 0.0103 // small mono label ÷ stage height
 const PAD = 0.017 // page gutter ÷ stage width
@@ -126,9 +141,10 @@ export function HeroCarousel({
     return () => ro.disconnect()
   }, [])
 
-  const fullH = clamp(box.h * CARD_H, CARD_MIN, CARD_MAX)
+  const slot = cardSlot(box.w, box.h)
+  const fullH = slot.height
   const halfH = fullH / 2
-  const cardW = fullH * CARD_AR
+  const cardW = slot.width
   const gap = Math.max(4, Math.round(cardW * GAP))
   const step = cardW + gap
   const pad = Math.max(16, Math.round(box.w * PAD))
@@ -312,7 +328,7 @@ export function HeroCarousel({
         data-carousel="head"
         className="absolute inset-x-0 top-0 flex flex-col justify-end"
         style={{
-          height: `${STRIP_TOP * 100}%`,
+          height: `${box.h ? (slot.top / box.h) * 100 : 42}%`,
           paddingLeft: pad,
           paddingRight: pad,
           paddingBottom: Math.round(box.h * 0.028),
@@ -323,7 +339,12 @@ export function HeroCarousel({
             <motion.h2
               key={index}
               className="font-semibold leading-[0.88] tracking-[-0.03em]"
-              style={{ fontSize: Math.max(24, Math.round(box.h * TITLE)) }}
+              style={{
+                fontSize: Math.max(
+                  22,
+                  Math.round(box.h * (box.w < NARROW ? TITLE * 0.62 : TITLE)),
+                ),
+              }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.18 } }}
@@ -388,7 +409,7 @@ export function HeroCarousel({
       {/* ── The strip: one shared top edge, the focused card twice as tall ── */}
       <div
         className="absolute inset-x-0"
-        style={{ top: `${STRIP_TOP * 100}%`, height: fullH }}
+        style={{ top: slot.top, height: fullH }}
       >
         <motion.div
           className="flex items-start"
